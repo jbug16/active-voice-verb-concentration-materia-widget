@@ -1,4 +1,4 @@
-import { examplePairs } from './examplePairs'
+import type { Pair } from './qset'
 
 export interface PlayingCard {
 	id: string
@@ -15,10 +15,10 @@ export interface RoundAnswerCard {
 }
 
 /** Round one has three pairs (six cards); each following round adds one pair. */
-export function createRoundDeck(round: number, random: () => number = Math.random): PlayingCard[] {
+export function createRoundDeck(round: number, pairs: Pair[], random: () => number = Math.random): PlayingCard[] {
 	const normalizedRound = Math.max(1, Math.floor(round))
-	const pairCount = Math.min(examplePairs.length, normalizedRound + 2)
-	const cards: PlayingCard[] = examplePairs.slice(0, pairCount).flatMap((pair) => [
+	const pairCount = Math.min(pairs.length, normalizedRound + 2)
+	const cards: PlayingCard[] = pairs.slice(0, pairCount).flatMap((pair) => [
 		{
 			id: `${pair.id}-left`,
 			pairId: pair.id,

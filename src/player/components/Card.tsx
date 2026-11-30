@@ -8,6 +8,8 @@ interface CardProps {
 	matchNumber?: number
 	mismatch?: boolean
 	onReveal?: () => void
+	onRevealMeasured?: (detailsOpen: boolean) => void
+	onDetailsClosed?: () => void
 }
 
 export default function Card({
@@ -18,6 +20,8 @@ export default function Card({
 	matchNumber,
 	mismatch = false,
 	onReveal,
+	onRevealMeasured,
+	onDetailsClosed,
 }: CardProps) {
 	const [hasOverflow, setHasOverflow] = useState(false)
 	const cardRef = useRef<HTMLDivElement>(null)
@@ -30,15 +34,17 @@ export default function Card({
 	const titleId = useId()
 	const previewId = useId()
 
-	function openDetails() {
+	function openDetails(): boolean {
 		const dialog = dialogRef.current
-		if (!dialog || dialog.open) return
+		if (!dialog) return false
+		if (dialog.open) return true
 
 		const focused = document.activeElement
 		returnFocusRef.current = focused instanceof HTMLElement && focused !== document.body
 			? focused
 			: null
 		dialog.showModal()
+		return true
 	}
 
 	function handleClose() {
@@ -49,6 +55,7 @@ export default function Card({
 		} else {
 			triggerRef.current?.focus()
 		}
+		onDetailsClosed?.()
 	}
 
 	useLayoutEffect(() => {
@@ -90,9 +97,8 @@ export default function Card({
 
 			if (checkAutoOpen) {
 				checkAutoOpen = false
-				if (overflow) {
-					openDetails()
-				}
+				const detailsOpen = overflow ? openDetails() : false
+				onRevealMeasured?.(detailsOpen)
 			}
 		}
 
@@ -153,7 +159,7 @@ export default function Card({
 					aria-label="Open full card text"
 					aria-haspopup="dialog"
 					aria-describedby={previewId}
-					onClick={openDetails}
+					onClick={() => openDetails()}
 					ref={triggerRef}
 				/>
 			)}

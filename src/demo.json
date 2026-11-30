@@ -1,7 +1,19 @@
 {
-  "name": "Concentration",
+  "name": "My concentration game",
   "qset": {
     "version": 1,
-    "data": {}
+    "data": {
+      "options": { "format": "concentration-pairs-v1" },
+      "items": [
+        { "id": null, "materiaType": "question", "type": "QA", "questions": [{ "text": "Japan" }], "answers": [{ "text": "Tokyo", "value": 100 }] },
+        { "id": null, "materiaType": "question", "type": "QA", "questions": [{ "text": "France" }], "answers": [{ "text": "Paris", "value": 100 }] },
+        { "id": null, "materiaType": "question", "type": "QA", "questions": [{ "text": "Canada" }], "answers": [{ "text": "Ottawa", "value": 100 }] },
+        { "id": null, "materiaType": "question", "type": "QA", "questions": [{ "text": "Brazil" }], "answers": [{ "text": "Brasília", "value": 100 }] },
+        { "id": null, "materiaType": "question", "type": "QA", "questions": [{ "text": "Egypt" }], "answers": [{ "text": "Cairo", "value": 100 }] },
+        { "id": null, "materiaType": "question", "type": "QA", "questions": [{ "text": "Kenya" }], "answers": [{ "text": "Nairobi", "value": 100 }] },
+        { "id": null, "materiaType": "question", "type": "QA", "questions": [{ "text": "Peru" }], "answers": [{ "text": "Lima", "value": 100 }] },
+        { "id": null, "materiaType": "question", "type": "QA", "questions": [{ "text": "Iceland" }], "answers": [{ "text": "Reykjavík", "value": 100 }] }
+      ]
+    }
   }
 }

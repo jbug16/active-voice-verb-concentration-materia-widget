@@ -1,6 +1,9 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App'
+import Board from './components/Board'
+import Title from './components/Title'
+import { getGameTitle, parsePlayablePairs } from '../game/qset'
 import './styles/player.scss'
 
 const rootElement = document.getElementById('root')
@@ -12,10 +15,26 @@ if (!rootElement) {
 const root = createRoot(rootElement)
 
 Materia.Engine.start({
-	start: () => {
+	start: (instance, qset, version) => {
+		const pairs = parsePlayablePairs(qset, version)
+		const title = getGameTitle(qset, instance?.name)
 		root.render(
 			<StrictMode>
-				<App />
+				{pairs ? (
+					<App title={title} pairs={pairs} />
+				) : (
+					<main className="app">
+						<Title title={title} />
+						<Board variant="content" label="Game unavailable">
+							<section className="instructions-screen" role="alert">
+								<div className="instructions-content">
+									<h2>Game unavailable</h2>
+									<p>This game needs eight complete matching pairs. Please contact its creator.</p>
+								</div>
+							</section>
+						</Board>
+					</main>
+				)}
 			</StrictMode>,
 		)
 

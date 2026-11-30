@@ -8,12 +8,18 @@ import RoundAnswers from './screens/RoundAnswers'
 import Instructions from './screens/Instructions'
 import GameComplete from './screens/GameComplete'
 import type { RoundAnswerCard } from '../game/roundFlow'
+import type { Pair } from '../game/qset'
 
-type Screen = 'instructions' | 'playing' | 'round-complete' | 'answers' | 'game-complete'
+type Screen = 'instructions' | 'playing' | 'finishing' | 'round-complete' | 'answers' | 'game-complete'
 
 const ROUND_COUNT = 6
 
-export default function App() {
+interface AppProps {
+	title: string
+	pairs: Pair[]
+}
+
+export default function App({ title, pairs }: AppProps) {
 	const [screen, setScreen] = useState<Screen>('instructions')
 	const [currentRound, setCurrentRound] = useState(1)
 	const [elapsedSeconds, setElapsedSeconds] = useState(0)
@@ -41,7 +47,7 @@ export default function App() {
 		setScreen('playing')
 	}
 
-	function handleRoundComplete(answers: RoundAnswerCard[]) {
+	function handleRoundMatched(answers: RoundAnswerCard[]) {
 		const duration = roundStartedAt.current === null
 			? elapsedSeconds
 			: Math.floor((Date.now() - roundStartedAt.current) / 1000)
@@ -54,7 +60,7 @@ export default function App() {
 			Materia.Engine.end(false)
 			scoreSubmitted.current = true
 		}
-		setScreen('round-complete')
+		setScreen('finishing')
 	}
 
 	function handleNextLevel() {
@@ -78,9 +84,9 @@ export default function App() {
 
 	return (
 		<main className="app">
-			<Title title="My concentration game" />
+			<Title title={title} />
 			<div className="game-toolbar">
-				{(screen === 'playing' || screen === 'round-complete') && (
+				{(screen === 'playing' || screen === 'finishing' || screen === 'round-complete') && (
 					<Timer time={elapsedSeconds} />
 				)}
 				{screen === 'answers' && (
@@ -94,15 +100,17 @@ export default function App() {
 				<RoundBar
 					rounds={ROUND_COUNT}
 					currentRound={currentRound}
-					roundComplete={screen === 'round-complete' || screen === 'answers' || screen === 'game-complete'}
+					roundComplete={screen === 'finishing' || screen === 'round-complete' || screen === 'answers' || screen === 'game-complete'}
 				/>
 			</div>
 			{screen === 'instructions' && <Instructions onStart={() => startRound(1)} />}
-			{(screen === 'playing' || screen === 'round-complete') && (
+			{(screen === 'playing' || screen === 'finishing' || screen === 'round-complete') && (
 				<GameScreen
 					key={currentRound}
 					round={currentRound}
-					onRoundComplete={handleRoundComplete}
+					pairs={pairs}
+					onRoundMatched={handleRoundMatched}
+					onRoundReady={() => setScreen('round-complete')}
 				/>
 			)}
 			{screen === 'round-complete' && (

@@ -2,20 +2,24 @@ import { useEffect, useRef, useState } from 'react'
 import Board from '../components/Board'
 import Card from '../components/Card'
 import { createRoundDeck, type PlayingCard, type RoundAnswerCard } from '../../game/roundFlow'
+import type { Pair } from '../../game/qset'
 
 interface GameScreenProps {
 	round: number
-	onRoundComplete: (answers: RoundAnswerCard[]) => void
+	pairs: Pair[]
+	onRoundMatched: (answers: RoundAnswerCard[]) => void
+	onRoundReady: () => void
 }
 
 const MISMATCH_REVEAL_MS = 1200
 
-export default function GameScreen({ round, onRoundComplete }: GameScreenProps) {
-	const [cards, setCards] = useState<PlayingCard[]>(() => createRoundDeck(round))
+export default function GameScreen({ round, pairs, onRoundMatched, onRoundReady }: GameScreenProps) {
+	const [cards, setCards] = useState<PlayingCard[]>(() => createRoundDeck(round, pairs))
 	const [selectedCardIds, setSelectedCardIds] = useState<string[]>([])
 	const [isResolvingMismatch, setIsResolvingMismatch] = useState(false)
 	const [feedback, setFeedback] = useState('')
 	const mismatchTimeout = useRef<number | null>(null)
+	const pendingFinalCard = useRef<string | null>(null)
 
 	useEffect(() => () => {
 		if (mismatchTimeout.current !== null) {
@@ -24,7 +28,7 @@ export default function GameScreen({ round, onRoundComplete }: GameScreenProps) 
 	}, [])
 
 	function handleCardReveal(cardId: string) {
-		if (isResolvingMismatch) return
+		if (isResolvingMismatch || pendingFinalCard.current !== null) return
 
 		const clickedCard = cards.find((card) => card.id === cardId)
 		if (!clickedCard || clickedCard.revealed || clickedCard.matched) return
@@ -59,11 +63,12 @@ export default function GameScreen({ round, onRoundComplete }: GameScreenProps) 
 			setFeedback(`Match ${matchNumber}. These cards stay face up.`)
 
 			if (matchedCards.every((card) => card.matched)) {
+				pendingFinalCard.current = cardId
 				const answers: RoundAnswerCard[] = matchedCards.map((card) => ({
 					content: card.content,
 					matchNumber: card.matchNumber!,
 				}))
-				onRoundComplete(answers)
+				onRoundMatched(answers)
 			}
 			return
 		}
@@ -84,6 +89,12 @@ export default function GameScreen({ round, onRoundComplete }: GameScreenProps) 
 		}, MISMATCH_REVEAL_MS)
 	}
 
+	function finishRound(cardId: string) {
+		if (pendingFinalCard.current !== cardId) return
+		pendingFinalCard.current = null
+		onRoundReady()
+	}
+
 	return (
 		<Board>
 			<span className="visually-hidden" role="status" aria-live="polite">{feedback}</span>
@@ -97,6 +108,10 @@ export default function GameScreen({ round, onRoundComplete }: GameScreenProps) 
 					mismatch={isResolvingMismatch && selectedCardIds.includes(card.id)}
 					content={card.content}
 					onReveal={() => handleCardReveal(card.id)}
+					onRevealMeasured={(detailsOpen) => {
+						if (!detailsOpen) finishRound(card.id)
+					}}
+					onDetailsClosed={() => finishRound(card.id)}
 				/>
 			))}
 		</Board>
