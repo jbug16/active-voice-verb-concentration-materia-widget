@@ -360,6 +360,86 @@ body {
 	background-color: colors.$surface-raised;
 }
 
+.card-revealed--matched {
+	border-color: var(--pair-accent, colors.$match);
+	background-color: var(--pair-surface, colors.$match-surface);
+}
+
+.card-revealed--mismatch {
+	border-color: colors.$mismatch;
+	background-color: colors.$mismatch-surface;
+}
+
+.card-revealed--matched[data-match-number='2'] {
+	--pair-accent: #285f8f;
+	--pair-surface: #e6eff8;
+}
+
+.card-revealed--matched[data-match-number='3'] {
+	--pair-accent: #70458c;
+	--pair-surface: #f0e9f7;
+}
+
+.card-revealed--matched[data-match-number='4'] {
+	--pair-accent: #895515;
+	--pair-surface: #f7eddc;
+}
+
+.card-revealed--matched[data-match-number='5'] {
+	--pair-accent: #176c69;
+	--pair-surface: #e2f2f0;
+}
+
+.card-revealed--matched[data-match-number='6'] {
+	--pair-accent: #93476d;
+	--pair-surface: #f5e8ef;
+}
+
+.card-revealed--matched[data-match-number='7'] {
+	--pair-accent: #515aa2;
+	--pair-surface: #e8eaf8;
+}
+
+.card-revealed--matched[data-match-number='8'] {
+	--pair-accent: #53636b;
+	--pair-surface: #e9eef0;
+}
+
+.card-status-badge {
+	position: absolute;
+	top: spacing.$xs;
+	right: spacing.$xs;
+	z-index: 1;
+	display: inline-flex;
+	align-items: center;
+	gap: spacing.$xs;
+	padding: spacing.$xs spacing.$sm;
+	border-radius: sizing.$radius-small;
+	color: colors.$text-on-primary;
+	font-size: type.$secondary;
+	font-weight: 700;
+	line-height: type.$tight-line-height;
+	pointer-events: none;
+}
+
+.card-status-badge--matched {
+	width: sizing.$icon-medium;
+	height: sizing.$icon-medium;
+	justify-content: center;
+	padding: spacing.$none;
+	border-radius: 50%;
+	background-color: var(--pair-accent, colors.$match);
+}
+
+.card-status-badge--mismatch {
+	background-color: colors.$mismatch;
+}
+
+.card-status-badge .material-symbols-outlined {
+	font-size: sizing.$icon-small;
+	line-height: type.$tight-line-height;
+}
+
 .card-preview {
 	min-width: 0;
 	min-height: 0;

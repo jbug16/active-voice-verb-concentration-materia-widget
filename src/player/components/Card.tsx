@@ -4,10 +4,21 @@ interface CardProps {
 	revealed: boolean
 	content: string
 	cardNumber?: number
+	matched?: boolean
+	matchNumber?: number
+	mismatch?: boolean
 	onReveal?: () => void
 }
 
-export default function Card({ revealed, content, cardNumber, onReveal }: CardProps) {
+export default function Card({
+	revealed,
+	content,
+	cardNumber,
+	matched = false,
+	matchNumber,
+	mismatch = false,
+	onReveal,
+}: CardProps) {
 	const [hasOverflow, setHasOverflow] = useState(false)
 	const cardRef = useRef<HTMLDivElement>(null)
 	const previewRef = useRef<HTMLDivElement>(null)
@@ -111,7 +122,25 @@ export default function Card({ revealed, content, cardNumber, onReveal }: CardPr
 	}
 
 	return (
-		<div className={`card-revealed${hasOverflow ? ' card-revealed--long' : ''}`} ref={cardRef}>
+		<div
+			className={[
+				'card-revealed',
+				hasOverflow && 'card-revealed--long',
+				matched && 'card-revealed--matched',
+				mismatch && 'card-revealed--mismatch',
+			].filter(Boolean).join(' ')}
+			data-match-number={matched ? matchNumber : undefined}
+			ref={cardRef}
+		>
+			{(matched || mismatch) && (
+				<span className={`card-status-badge ${matched ? 'card-status-badge--matched' : 'card-status-badge--mismatch'}`}>
+					{matched ? (
+						<span aria-label={`Matched pair ${matchNumber}`} title={`Matched pair ${matchNumber}`}>
+							{matchNumber}
+						</span>
+					) : 'NO MATCH'}
+				</span>
+			)}
 			<div className="card-preview" ref={previewRef}>
 				<div className="card-preview-clip">
 					<p className="card-content" id={previewId} ref={textRef}>{content}</p>

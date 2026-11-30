@@ -8,7 +8,7 @@ export default function Instructions({ onStart }: { onStart: () => void }) {
 					<h2 id="instructions-title">How to play</h2>
 					<ul>
 						<li>Flip over two cards at a time to find a matching pair.</li>
-						<li>Matches stay face up; non-matches flip back after a moment.</li>
+						<li>Matches stay face up and non-matches flip back after a short moment.</li>
 						<li>Complete all six rounds. Each round adds another pair.</li>
 						<li>There is no time or attempt limit.</li>
 					</ul>

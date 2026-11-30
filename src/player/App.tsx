@@ -7,6 +7,7 @@ import RoundComplete from './screens/RoundComplete'
 import RoundAnswers from './screens/RoundAnswers'
 import Instructions from './screens/Instructions'
 import GameComplete from './screens/GameComplete'
+import type { RoundAnswerCard } from '../game/roundFlow'
 
 type Screen = 'instructions' | 'playing' | 'round-complete' | 'answers' | 'game-complete'
 
@@ -17,7 +18,7 @@ export default function App() {
 	const [currentRound, setCurrentRound] = useState(1)
 	const [elapsedSeconds, setElapsedSeconds] = useState(0)
 	const [levelTimes, setLevelTimes] = useState<number[]>([])
-	const [roundAnswers, setRoundAnswers] = useState<string[]>([])
+	const [roundAnswers, setRoundAnswers] = useState<RoundAnswerCard[]>([])
 	const roundStartedAt = useRef<number | null>(null)
 
 	useEffect(() => {
@@ -39,7 +40,7 @@ export default function App() {
 		setScreen('playing')
 	}
 
-	function handleRoundComplete(answers: string[]) {
+	function handleRoundComplete(answers: RoundAnswerCard[]) {
 		const duration = roundStartedAt.current === null
 			? elapsedSeconds
 			: Math.floor((Date.now() - roundStartedAt.current) / 1000)

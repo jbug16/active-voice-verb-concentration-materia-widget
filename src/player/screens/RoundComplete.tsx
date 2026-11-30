@@ -40,10 +40,16 @@ export default function RoundComplete({
 			<div className="round-complete-dialog-content">
 				<div>
 					<h2 id="round-complete-title">Nice!</h2>
-					<p>
-						You finished level {level} in <strong>{minutes} minutes</strong> and{' '}
-						<strong>{seconds} seconds</strong>
-					</p>
+					{ minutes > 0 ? (
+						<p>
+							You finished Level {level} in <strong>{minutes} minute(s)</strong> and{' '}
+							<strong>{seconds} seconds</strong>
+						</p>
+					) : (
+						<p>
+							You finished Level {level} in <strong>{seconds} seconds</strong>
+						</p>
+					)}
 				</div>
 				<div className="round-complete-dialog-actions">
 					<button className="button button-secondary" onClick={onViewAnswers} type="button">

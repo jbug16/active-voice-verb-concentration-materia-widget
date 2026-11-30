@@ -3,9 +3,15 @@ import { examplePairs } from './examplePairs'
 export interface PlayingCard {
 	id: string
 	pairId: string
+	matchNumber?: number
 	content: string
 	revealed: boolean
 	matched: boolean
+}
+
+export interface RoundAnswerCard {
+	matchNumber: number
+	content: string
 }
 
 /** Round one has three pairs (six cards); each following round adds one pair. */
