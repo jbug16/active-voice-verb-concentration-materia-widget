@@ -20,6 +20,7 @@ export default function App() {
 	const [levelTimes, setLevelTimes] = useState<number[]>([])
 	const [roundAnswers, setRoundAnswers] = useState<RoundAnswerCard[]>([])
 	const roundStartedAt = useRef<number | null>(null)
+	const scoreSubmitted = useRef(false)
 
 	useEffect(() => {
 		if (screen !== 'playing') return
@@ -48,6 +49,11 @@ export default function App() {
 		setElapsedSeconds(duration)
 		setRoundAnswers(answers)
 		setLevelTimes((times) => [...times, duration])
+		if (currentRound >= ROUND_COUNT && !scoreSubmitted.current) {
+			Materia.Score.submitFinalScoreFromClient(0, '', 100)
+			Materia.Engine.end(false)
+			scoreSubmitted.current = true
+		}
 		setScreen('round-complete')
 	}
 
