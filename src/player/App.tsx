@@ -27,6 +27,11 @@ export default function App({ title, pairs }: AppProps) {
 	const [roundAnswers, setRoundAnswers] = useState<RoundAnswerCard[]>([])
 	const roundStartedAt = useRef<number | null>(null)
 	const scoreSubmitted = useRef(false)
+	const answersNextButton = useRef<HTMLButtonElement>(null)
+
+	useEffect(() => {
+		if (screen === 'answers') answersNextButton.current?.focus()
+	}, [screen])
 
 	useEffect(() => {
 		if (screen !== 'playing') return
@@ -90,16 +95,25 @@ export default function App({ title, pairs }: AppProps) {
 					<Timer time={elapsedSeconds} />
 				)}
 				{screen === 'answers' && (
-					<button className="button button-primary toolbar-action" onClick={handleNextLevel} type="button">
-						{currentRound >= ROUND_COUNT ? 'See Results' : 'Next Level'}
-						<span className="material-symbols-outlined button-icon" aria-hidden="true">
-							arrow_forward
-						</span>
-					</button>
+					<>
+						<button
+							className="button button-primary toolbar-action"
+							ref={answersNextButton}
+							aria-describedby="answers-context"
+							onClick={handleNextLevel}
+							type="button"
+						>
+							{currentRound >= ROUND_COUNT ? 'See Results' : 'Next Level'}
+							<span className="material-symbols-outlined button-icon" aria-hidden="true">
+								arrow_forward
+							</span>
+						</button>
+						<span id="answers-context" className="visually-hidden">Answers for round {currentRound} follow on the board.</span>
+					</>
 				)}
 				<RoundBar
 					rounds={ROUND_COUNT}
-					currentRound={currentRound}
+					currentRound={screen === 'instructions' ? 0 : currentRound}
 					roundComplete={screen === 'finishing' || screen === 'round-complete' || screen === 'answers' || screen === 'game-complete'}
 				/>
 			</div>

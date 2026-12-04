@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { forwardRef } from 'react'
 
 interface BoardProps {
     children: React.ReactNode;
@@ -6,9 +6,10 @@ interface BoardProps {
     label?: string;
 }
 
-export default function Board({ children, variant = 'cards', label }: BoardProps) {
+const Board = forwardRef<HTMLDivElement, BoardProps>(function Board({ children, variant = 'cards', label }, ref) {
 	return (
 		<div
+			ref={ref}
 			className={`board ${variant === 'content' ? 'board--content' : ''}`}
 			role="region"
 			aria-label={label ?? (variant === 'content' ? 'Round results and answers' : 'Game board')}
@@ -21,4 +22,6 @@ export default function Board({ children, variant = 'cards', label }: BoardProps
 			)}
 		</div>
 	)
-}
+})
+
+export default Board

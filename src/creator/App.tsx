@@ -151,9 +151,10 @@ const App = forwardRef<CreatorHandle, CreatorProps>(function App({ initialTitle,
 								const invalid = touched.has(fieldId) && !pair[side].trim()
 								return (
 									<div className="card-field" key={side}>
-										<label htmlFor={fieldId}>{sideIndex === 0 ? 'First card' : 'Matching card'}</label>
+										<label id={`${fieldId}-label`} htmlFor={fieldId}>{sideIndex === 0 ? 'First card' : 'Matching card'}</label>
 										<textarea
 											id={fieldId}
+											aria-labelledby={`${pair.id}-heading ${fieldId}-label`}
 											value={pair[side]}
 											rows={2}
 											required

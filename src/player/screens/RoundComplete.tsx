@@ -30,7 +30,7 @@ export default function RoundComplete({
 	return (
 		<dialog
 			className="round-complete-dialog"
-			aria-labelledby="round-complete-title"
+			aria-labelledby="round-complete-title round-complete-description"
 			onCancel={(event) => {
 				event.preventDefault()
 				onViewAnswers()
@@ -41,12 +41,12 @@ export default function RoundComplete({
 				<div>
 					<h2 id="round-complete-title">Nice!</h2>
 					{ minutes > 0 ? (
-						<p>
+						<p id="round-complete-description">
 							You finished Level {level} in <strong>{minutes} minute(s)</strong> and{' '}
 							<strong>{seconds} seconds</strong>
 						</p>
 					) : (
-						<p>
+						<p id="round-complete-description">
 							You finished Level {level} in <strong>{seconds} seconds</strong>
 						</p>
 					)}

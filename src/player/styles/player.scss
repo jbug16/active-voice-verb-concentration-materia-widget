@@ -34,6 +34,7 @@ body {
 	place-items: start;
 	gap: spacing.$xs;
 	margin-bottom: spacing.$none;
+	color: colors.$text-on-background;
 }
 
 .title {
@@ -100,6 +101,9 @@ body {
 	flex-wrap: wrap;
 	gap: spacing.$sm;
 	margin-left: auto;
+	margin-block: 0;
+	padding: 0;
+	list-style: none;
 }
 
 
@@ -132,6 +136,13 @@ body {
 	grid-template-rows: minmax(0, 1fr);
 	padding: spacing.$none;
 	overflow: hidden;
+}
+
+.board:focus-visible,
+.card-preview:focus-visible,
+.game-complete-message h2:focus-visible {
+	outline: sizing.$border-medium dashed colors.$primary;
+	outline-offset: -4px;
 }
 
 .round-complete-dialog {
@@ -449,6 +460,28 @@ body {
 	overflow: hidden;
 }
 
+.card-preview[role='button'] {
+	cursor: pointer;
+}
+
+.card-read-more {
+	position: absolute;
+	left: spacing.$xs;
+	right: spacing.$xs;
+	bottom: spacing.$xs;
+	color: colors.$text;
+	font-size: type.$caption;
+	font-weight: 700;
+	line-height: type.$tight-line-height;
+	text-align: center;
+	pointer-events: none;
+	visibility: hidden;
+}
+
+.card-revealed--long .card-read-more {
+	visibility: visible;
+}
+
 .card-preview-clip {
 	width: 100%;
 	padding-inline: 0.5em;
@@ -483,18 +516,6 @@ body {
 	cursor: pointer;
 }
 
-.card-detail-trigger {
-	position: absolute;
-	inset: 0;
-	width: 100%;
-	height: 100%;
-	padding: 0;
-	border: 0;
-	background: transparent;
-	cursor: pointer;
-}
-
-.card-detail-trigger:focus-visible,
 .card-detail-close:focus-visible,
 .card-detail-content:focus-visible {
 	outline: sizing.$border-medium solid colors.$primary;
@@ -570,6 +591,7 @@ body {
 
 // the round boxes
 .round {
+	position: relative;
 	width: sizing.$control-height;
 	height: sizing.$control-height;
 	display: grid;
@@ -599,6 +621,28 @@ body {
 
 .round.inactive {
 	background-color: transparent;
+	color: colors.$text-on-background;
+}
+
+.round-check {
+	position: absolute;
+	top: -0.3rem;
+	right: -0.3rem;
+	width: 0.9rem;
+	height: 0.9rem;
+	display: grid;
+	place-items: center;
+	border-radius: 50%;
+	background-color: colors.$surface;
+	color: colors.$border;
+	font-size: 0.7rem;
+	font-weight: 700;
+}
+
+.toolbar-action {
+	height: sizing.$control-height;
+	min-height: sizing.$control-height;
+	padding-inline: spacing.$md;
 }
 
 
@@ -755,10 +799,4 @@ body {
 		width: sizing.$control-height-compact;
 		height: sizing.$control-height-compact;
 	}
-}
-
-.toolbar-action {
-	height: sizing.$control-height;
-	min-height: sizing.$control-height;
-	padding-inline: spacing.$md;
 }

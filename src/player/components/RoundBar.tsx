@@ -6,22 +6,24 @@ interface RoundBarProps {
 
 export default function RoundBar({ rounds, currentRound, roundComplete = false }: RoundBarProps) {
 	return (
-		<nav className="round-bar" aria-label="Round progress">
+		<ol className="round-bar" aria-label="Round progress">
 			{Array.from({ length: rounds }, (_, i) => {
 				const round = i + 1
 				const isActive = round === currentRound && !roundComplete
 				const isComplete = round < currentRound || (round === currentRound && roundComplete)
 
 				return (
-					<div
+					<li
 						className={`round ${isActive ? 'active' : isComplete ? 'complete' : 'inactive'}`}
 						aria-current={isActive ? 'step' : undefined}
 						key={round}
 					>
-						<span>{round}</span>
-					</div>
+						<span aria-hidden="true">{round}</span>
+						{isComplete && <span className="round-check" aria-hidden="true">✓</span>}
+						<span className="visually-hidden">Round {round}: {isComplete ? 'complete' : isActive ? 'current' : 'upcoming'}</span>
+					</li>
 				)
 			})}
-		</nav>
+		</ol>
 	)
 }

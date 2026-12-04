@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import Board from '../components/Board'
 
 interface GameCompleteProps {
@@ -12,6 +13,9 @@ function formatTime(totalSeconds: number) {
 }
 
 export default function GameComplete({ levelTimes, onPlayAgain }: GameCompleteProps) {
+	const headingRef = useRef<HTMLHeadingElement>(null)
+	useEffect(() => { headingRef.current?.focus() }, [])
+
 	return (
 		<Board variant="content" label="Game complete">
 			<section className="game-complete-layout" aria-labelledby="game-complete-title">
@@ -33,7 +37,7 @@ export default function GameComplete({ levelTimes, onPlayAgain }: GameCompletePr
 						</tbody>
 					</table>
 					<div className="game-complete-message">
-						<h2 id="game-complete-title">Congrats!</h2>
+						<h2 id="game-complete-title" ref={headingRef} tabIndex={-1}>Congrats! Game complete.</h2>
 						<p>You have finished all the levels.</p>
 						<button className="button button-primary" onClick={onPlayAgain} type="button">
 							Play Again
