@@ -12,12 +12,13 @@ general:
   is_storage_enabled: No
   api_version: 2
 files:
-  creator: default
+  creator: creator.html
   player: player.html
   flash_version: 0
 score:
   is_scorable: Yes
-  score_module: Matching
+  score_module: ConcentrationScoreModule
+  score_screen: scoreScreen.html
 meta_data:
   features:
     - Customizable
@@ -28,3 +29,5 @@ meta_data:
     Concentration provides a set of cards. Students flip cards over methodically to reveal matches. Each level gains more cards as the game progresses.
   excerpt: >
     Students must flip playing cards and match one set of words or phrases to a corresponding word, phrase, or definition.
+  accessibility_description: >
+    The game supports keyboard controls, announces card and round status, and provides dialogs for long card text. Keyboard and screen reader support require manual validation.

@@ -1,0 +1,868 @@
+@use './constants/colors' as colors;
+@use './constants/fonts' as fonts;
+@use './constants/sizing' as sizing;
+@use './constants/spacing' as spacing;
+@use './constants/typography' as type;
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: spacing.$none;
+	font-family: fonts.$ui;
+	color: colors.$text;
+}
+
+
+// the whole app container
+.app {
+	display: grid;
+	grid-template-rows: auto auto auto;
+	justify-items: center;
+	align-items: stretch;
+	gap: spacing.$sm;
+	padding: spacing.$base;
+	background-color: colors.$app-background;
+}
+
+// titles above the board
+.title-container {
+	width: sizing.$layout-width;
+	display: grid;
+	place-items: start;
+	gap: spacing.$xs;
+	margin-bottom: spacing.$none;
+	color: colors.$text-on-background;
+}
+
+.title {
+	margin: spacing.$none;
+	font-family: fonts.$display;
+	font-size: type.$screen-title;
+	font-weight: 900;
+	line-height: type.$tight-line-height;
+	text-transform: uppercase;
+}
+
+@supports (-webkit-text-stroke: 1px) {
+	.title {
+		color: colors.$surface;
+		-webkit-text-stroke: sizing.$border-extra-thick colors.$primary;
+		paint-order: stroke fill;
+	}
+}
+
+.subtitle {
+	margin: spacing.$none;
+	font-size: type.$subtitle;
+}
+
+
+// the bar below the title + above the board (aka just the timer and round info)
+.game-toolbar {
+	width: sizing.$layout-width;
+	min-width: 0;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: spacing.$sm;
+}
+
+.game-status {
+	display: flex;
+	align-items: center;
+	gap: spacing.$sm;
+}
+
+.game-counters {
+	display: flex;
+	align-items: center;
+	gap: spacing.$sm;
+	margin: 0;
+}
+
+.game-counter dt,
+.game-counter dd {
+	margin: 0;
+}
+
+.game-counter dt {
+	font-weight: 400;
+}
+
+.game-counter dd {
+	font-weight: 700;
+}
+
+.timer {
+	display: flex;
+	align-items: center;
+	gap: spacing.$sm;
+	height: sizing.$control-height;
+	padding: spacing.$none spacing.$md;
+	border-radius: sizing.$radius-small;
+	background-color: colors.$primary;
+	color: colors.$text-on-primary;
+	font-size: type.$body;
+	white-space: nowrap;
+}
+
+.timer p {
+	margin: spacing.$none;
+	line-height: type.$tight-line-height;
+}
+
+.timer-icon {
+	font-size: sizing.$icon-medium;
+	font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+	line-height: type.$tight-line-height;
+}
+
+.round-bar {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	flex-wrap: wrap;
+	gap: spacing.$sm;
+	margin-left: auto;
+	margin-block: 0;
+	padding: 0;
+	list-style: none;
+}
+
+
+// the board holding the cards
+.board {
+	display: grid;
+	place-items: center;
+	width: sizing.$layout-width;
+	height: sizing.$board-height;
+	min-width: 0;
+	min-height: sizing.$board-height;
+	padding: spacing.$layout-padding;
+	border: sizing.$border-medium solid colors.$border;
+	background-color: colors.$surface;
+	overflow-y: auto;
+}
+
+.board-content {
+	width: 100%;
+	height: 100%;
+	min-width: 0;
+	min-height: 0;
+	display: grid;
+	grid-template-rows: minmax(0, 1fr);
+}
+
+.board--content {
+	place-items: stretch;
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-rows: minmax(0, 1fr);
+	padding: spacing.$none;
+	overflow: hidden;
+}
+
+.board:focus-visible,
+.card-preview:focus-visible,
+.game-complete-message h2:focus-visible {
+	outline: sizing.$border-medium dashed colors.$primary;
+	outline-offset: -4px;
+}
+
+.round-complete-dialog {
+	width: min(90%, 32rem);
+	max-width: calc(100% - 2rem);
+	max-height: min(80vh, 36rem);
+	max-height: min(80dvh, 36rem);
+	margin: auto;
+	padding: spacing.$lg;
+	border: sizing.$border-thick solid colors.$card-back;
+	border-radius: sizing.$radius-medium;
+	background-color: colors.$surface-raised;
+	color: colors.$text;
+}
+
+.round-complete-dialog[open] {
+	display: block;
+}
+
+.round-complete-dialog::backdrop {
+	background-color: rgb(0 0 0 / 55%);
+}
+
+.round-complete-dialog-content {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: spacing.$lg;
+}
+
+.round-complete-dialog-content h2,
+.round-complete-dialog-content p {
+	margin: spacing.$none;
+}
+
+.round-complete-dialog-content h2 {
+	font-size: type.$section-title;
+}
+
+.round-complete-dialog-content p {
+	margin-top: spacing.$sm;
+	line-height: type.$body-line-height;
+}
+
+.round-complete-dialog-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: spacing.$sm;
+}
+
+.instructions-screen {
+	min-width: 0;
+	min-height: 0;
+	display: grid;
+	place-items: center;
+	padding: spacing.$lg;
+	overflow-y: auto;
+}
+
+.instructions-content {
+	width: min(100%, 38rem);
+}
+
+.instructions-content h2 {
+	margin-top: 0;
+	font-size: type.$section-title;
+}
+
+.instructions-content li {
+	margin-block: spacing.$sm;
+	line-height: type.$body-line-height;
+}
+
+.instructions-content .button {
+	margin-top: spacing.$sm;
+}
+
+.game-complete-layout {
+	min-width: 0;
+	min-height: 0;
+	display: flex;
+	padding: spacing.$lg;
+	overflow-y: auto;
+}
+
+.game-complete-content {
+	width: min(100%, 40rem);
+	margin: auto;
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	align-items: center;
+	gap: spacing.$xl;
+}
+
+.level-times {
+	width: 100%;
+	border: sizing.$border-medium solid colors.$border;
+	border-collapse: collapse;
+	background-color: colors.$surface-raised;
+	text-align: center;
+}
+
+.level-times th,
+.level-times td {
+	padding: spacing.$sm;
+}
+
+.level-times thead {
+	border-bottom: sizing.$border-thin solid colors.$border;
+}
+
+.level-times tbody th {
+	border-right: sizing.$border-thin solid colors.$border;
+}
+
+.level-times tfoot {
+	border-top: sizing.$border-medium solid colors.$border;
+	font-weight: 700;
+}
+
+.game-complete-message {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: spacing.$base;
+	text-align: center;
+}
+
+.game-complete-message h2,
+.game-complete-message p {
+	margin: spacing.$none;
+}
+
+.game-complete-message h2 {
+	font-size: type.$section-title;
+}
+
+.game-complete-message p {
+	line-height: type.$body-line-height;
+}
+
+.button {
+	min-height: sizing.$button-height;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: spacing.$xs;
+	padding: spacing.$sm spacing.$lg;
+	border: sizing.$border-thin solid transparent;
+	border-radius: sizing.$radius-small;
+	font: inherit;
+	font-weight: 700;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.button:focus-visible {
+	outline: sizing.$border-medium solid colors.$primary;
+	outline-offset: spacing.$xs;
+}
+
+.button-primary {
+	border-color: colors.$primary;
+	background-color: colors.$primary;
+	color: colors.$text-on-primary;
+}
+
+.button-icon {
+	font-size: sizing.$icon-medium;
+	line-height: type.$tight-line-height;
+}
+
+.button-secondary {
+	border-color: colors.$border;
+	background-color: colors.$surface-raised;
+	color: colors.$text;
+}
+
+
+// the cards
+.card-container {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-content: center;
+	gap: spacing.$sm;
+	width: min(100%, sizing.$content-max-width);
+}
+
+.card-container > * {
+	flex: 0 1 calc(25% - #{spacing.$sm * 0.75});
+	min-width: sizing.$grid-item-min-width;
+}
+
+.card-hidden {
+	appearance: none;
+	-webkit-appearance: none;
+	width: 100%;
+	height: auto;
+	aspect-ratio: sizing.$card-aspect-ratio;
+	min-height: sizing.$touch-target-min;
+	min-width: 0;
+	padding: spacing.$none;
+	border: spacing.$none;
+	border-radius: sizing.$radius-small;
+	background-color: colors.$card-back;
+	cursor: pointer;
+}
+
+.card-hidden:focus-visible {
+	outline: sizing.$border-medium solid colors.$primary;
+	outline-offset: spacing.$xs;
+}
+
+.card-hidden:disabled {
+	cursor: default;
+}
+
+.card-revealed {
+	position: relative;
+	display: grid;
+	grid-template-rows: minmax(0, 1fr);
+	width: 100%;
+	height: auto;
+	aspect-ratio: sizing.$card-aspect-ratio;
+	min-height: sizing.$touch-target-min;
+	min-width: 0;
+	border: sizing.$border-thick solid colors.$card-back;
+	border-radius: sizing.$radius-small;
+	background-color: colors.$surface-raised;
+}
+
+.card-revealed--matched {
+	border-color: var(--pair-accent, colors.$match);
+	background-color: var(--pair-surface, colors.$match-surface);
+}
+
+.card-revealed--mismatch {
+	border-color: colors.$mismatch;
+	background-color: colors.$mismatch-surface;
+}
+
+// Subtle textures distinguish pairs without relying on color, while keeping
+// the card text readable against the light pair surfaces.
+$pair-pattern-ink: rgba(88, 43, 34, 0.08);
+
+.card-revealed--matched[data-match-number='1'] {
+	--pair-accent: #186332;
+	--pair-surface: #d8f1dc;
+	background-image: repeating-linear-gradient(45deg, $pair-pattern-ink 0 6px, transparent 6px 18px);
+}
+
+.card-revealed--matched[data-match-number='2'] {
+	--pair-accent: #1556a0;
+	--pair-surface: #d9eaff;
+	background-image: radial-gradient(circle, $pair-pattern-ink 4px, transparent 4px);
+	background-size: 20px 20px;
+}
+
+.card-revealed--matched[data-match-number='3'] {
+	--pair-accent: #692d99;
+	--pair-surface: #eee0fa;
+	background-image: repeating-linear-gradient(90deg, $pair-pattern-ink 0 4px, transparent 4px 16px);
+}
+
+.card-revealed--matched[data-match-number='4'] {
+	--pair-accent: #735700;
+	--pair-surface: #fff4ad;
+	background-image: conic-gradient($pair-pattern-ink 25%, transparent 0 50%, $pair-pattern-ink 0 75%, transparent 0);
+	background-size: 20px 20px;
+}
+
+.card-revealed--matched[data-match-number='5'] {
+	--pair-accent: #00635d;
+	--pair-surface: #c9f0e9;
+	background-image: radial-gradient(circle, transparent 5px, $pair-pattern-ink 5px 7px, transparent 7px);
+	background-size: 24px 24px;
+}
+
+.card-revealed--matched[data-match-number='6'] {
+	--pair-accent: #9b256a;
+	--pair-surface: #f2c5e9;
+	background-image: repeating-linear-gradient(0deg, $pair-pattern-ink 0 4px, transparent 4px 16px);
+}
+
+.card-revealed--matched[data-match-number='7'] {
+	--pair-accent: #9b3600;
+	--pair-surface: #ffdbc4;
+	background-image: linear-gradient($pair-pattern-ink 2px, transparent 2px), linear-gradient(90deg, $pair-pattern-ink 2px, transparent 2px);
+	background-size: 20px 20px;
+}
+
+.card-revealed--matched[data-match-number='8'] {
+	--pair-accent: #424c55;
+	--pair-surface: #e1e5e9;
+	background-image: repeating-linear-gradient(45deg, $pair-pattern-ink 0 2px, transparent 2px 18px), repeating-linear-gradient(-45deg, $pair-pattern-ink 0 2px, transparent 2px 18px);
+}
+
+.card-status-badge {
+	position: absolute;
+	top: spacing.$xs;
+	right: spacing.$xs;
+	z-index: 1;
+	display: inline-flex;
+	align-items: center;
+	gap: spacing.$xs;
+	padding: spacing.$xs spacing.$sm;
+	border-radius: sizing.$radius-small;
+	color: colors.$text-on-primary;
+	font-size: type.$secondary;
+	font-weight: 700;
+	line-height: type.$tight-line-height;
+	pointer-events: none;
+}
+
+.card-status-badge--matched {
+	width: sizing.$icon-medium;
+	height: sizing.$icon-medium;
+	justify-content: center;
+	padding: spacing.$none;
+	border-radius: 50%;
+	background-color: var(--pair-accent, colors.$match);
+}
+
+.card-status-badge--mismatch {
+	background-color: colors.$mismatch;
+}
+
+.card-status-badge .material-symbols-outlined {
+	font-size: sizing.$icon-small;
+	line-height: type.$tight-line-height;
+}
+
+.card-preview {
+	min-width: 0;
+	min-height: 0;
+	display: flex;
+	align-items: center;
+	padding: spacing.$sm;
+	overflow: hidden;
+}
+
+.card-preview[role='button'] {
+	cursor: pointer;
+}
+
+.card-read-more {
+	position: absolute;
+	left: spacing.$xs;
+	right: spacing.$xs;
+	bottom: spacing.$xs;
+	color: colors.$text;
+	font-size: type.$caption;
+	font-weight: 700;
+	line-height: type.$tight-line-height;
+	text-align: center;
+	pointer-events: none;
+	visibility: hidden;
+}
+
+.card-revealed--long .card-read-more {
+	visibility: visible;
+}
+
+.card-preview-clip {
+	width: 100%;
+	padding-inline: 0.5em;
+	overflow: hidden;
+}
+
+.card-revealed--long .card-content {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: var(--card-preview-lines, 1);
+	// The wrapper clips extra lines while leaving space for the full ellipsis.
+	overflow: visible;
+}
+
+.card-content {
+	width: 100%;
+	margin: spacing.$none;
+	padding: 0;
+	text-align: center;
+	font-family: fonts.$ui;
+	font-size: type.$card;
+	line-height: type.$body-line-height;
+	overflow-wrap: anywhere;
+}
+
+.card-detail-close {
+	min-height: sizing.$touch-target-min;
+	padding: spacing.$xs spacing.$sm;
+	border: 0;
+	font: inherit;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.card-detail-close:focus-visible,
+.card-detail-content:focus-visible {
+	outline: sizing.$border-medium solid colors.$primary;
+	outline-offset: -3px;
+}
+
+.card-detail {
+	width: min(90%, 32rem);
+	max-width: calc(100% - 2rem);
+	max-height: min(80vh, 36rem);
+	max-height: min(80dvh, 36rem);
+	margin: auto;
+	padding: 0;
+	border: sizing.$border-thick solid colors.$card-back;
+	border-radius: sizing.$radius-medium;
+	background: colors.$surface-raised;
+	color: colors.$text;
+}
+
+.card-detail[open] {
+	display: flex;
+	flex-direction: column;
+}
+
+.card-detail::backdrop {
+	background-color: rgb(0 0 0 / 55%);
+}
+
+.card-detail-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: spacing.$sm;
+	padding: spacing.$sm spacing.$base;
+	border-bottom: sizing.$border-thin solid colors.$border;
+}
+
+.card-detail-header h2 {
+	margin: 0;
+	font-size: type.$section-title;
+}
+
+.card-detail-close {
+	background: transparent;
+	color: colors.$text;
+}
+
+.card-detail-content {
+	min-height: 0;
+	padding: spacing.$base;
+	overflow-y: auto;
+	line-height: type.$body-line-height;
+	overflow-wrap: anywhere;
+}
+
+.card-detail-content p {
+	margin: 0;
+	white-space: pre-wrap;
+}
+
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+
+// the round boxes
+.round {
+	position: relative;
+	width: sizing.$control-height;
+	height: sizing.$control-height;
+	display: grid;
+	place-items: center;
+	flex: 0 0 auto;
+	border: sizing.$border-thin solid colors.$border;
+	border-radius: 0;
+	color: colors.$text;
+	font-size: type.$body;
+}
+
+.round span {
+	line-height: type.$tight-line-height;
+}
+
+.round.active {
+	background-color: colors.$primary;
+	border-color: colors.$primary;
+	color: colors.$text-on-primary;
+}
+
+.round.complete {
+	background-color: colors.$border;
+	border-color: colors.$border;
+	color: colors.$text-on-primary;
+}
+
+.round.inactive {
+	background-color: transparent;
+	color: colors.$text-on-background;
+}
+
+.round-check {
+	position: absolute;
+	top: -0.3rem;
+	right: -0.3rem;
+	width: 0.9rem;
+	height: 0.9rem;
+	display: grid;
+	place-items: center;
+	border-radius: 50%;
+	background-color: colors.$surface;
+	color: colors.$border;
+	font-size: 0.7rem;
+	font-weight: 700;
+}
+
+.toolbar-action {
+	height: sizing.$control-height;
+	min-height: sizing.$control-height;
+	padding-inline: spacing.$md;
+}
+
+
+// responsive styles for smaller screens
+@media (max-width: sizing.$mobile-breakpoint) {
+	.app {
+		height: sizing.$viewport-height;
+		height: sizing.$dynamic-viewport-height;
+		min-height: 0;
+		padding: spacing.$base 0;
+	}
+
+	.title-container,
+	.game-toolbar {
+		width: sizing.$layout-width-compact;
+	}
+
+	.app {
+		grid-template-rows: auto auto minmax(0, 1fr) auto;
+		grid-template-areas:
+			'title'
+			'timer'
+			'board'
+			'rounds';
+	}
+
+	.title-container {
+		grid-area: title;
+		justify-items: center;
+		padding-inline: spacing.$sm;
+		text-align: center;
+	}
+
+	.title {
+		font-size: type.$screen-title-compact;
+		overflow-wrap: anywhere;
+	}
+
+	.subtitle {
+		overflow-wrap: anywhere;
+	}
+
+	.game-toolbar {
+		display: contents;
+	}
+
+	.game-status {
+		grid-area: timer;
+		justify-self: stretch;
+		justify-content: space-between;
+		min-width: 0;
+		padding-inline: spacing.$sm;
+	}
+
+.timer {
+		min-width: 0;
+	}
+
+	.round-bar {
+		grid-area: rounds;
+		justify-content: center;
+		flex-wrap: wrap;
+		padding: spacing.$sm;
+		margin-left: 0;
+	}
+
+	.button {
+		padding-inline: spacing.$sm;
+	}
+
+	.board {
+		grid-area: board;
+		display: flex;
+		flex-direction: column;
+		width: sizing.$layout-width-compact;
+		min-height: 0;
+		height: 100%;
+		padding: spacing.$sm;
+		// Equal clear strips for swiping without starting on a card.
+		padding-inline: sizing.$touch-target-min;
+		overflow-y: auto;
+	}
+
+	.board--content {
+		display: grid;
+		padding: spacing.$none;
+		overflow: hidden;
+	}
+
+	.board-content {
+		height: 100%;
+		min-height: 0;
+	}
+
+	.instructions-screen {
+		padding: spacing.$base;
+	}
+
+	.game-complete-layout {
+		padding: spacing.$base;
+	}
+
+	.game-complete-content {
+		max-width: 20rem;
+		grid-template-columns: minmax(0, 1fr);
+		gap: spacing.$base;
+	}
+
+	.game-complete-message {
+		grid-row: 1;
+	}
+
+	.card-container {
+		flex: 0 0 auto;
+		align-self: center;
+		margin-block: auto;
+	}
+
+	.card-container > * {
+		flex-basis: calc(50% - #{spacing.$sm * 0.5});
+		min-width: 0;
+	}
+
+	.card-preview {
+		padding: spacing.$xs;
+	}
+
+	.card-content {
+		font-size: type.$secondary;
+		line-height: type.$compact-line-height;
+		overflow-wrap: anywhere;
+	}
+
+	.card-detail {
+		width: calc(100% - 2rem);
+		max-width: none;
+		margin: auto auto max(1rem, env(safe-area-inset-bottom));
+	}
+
+	.round-bar {
+		gap: spacing.$xs;
+	}
+
+	.timer {
+		height: sizing.$control-height-compact;
+		gap: spacing.$xs;
+		padding-inline: spacing.$sm;
+	}
+
+	.game-counters {
+		gap: spacing.$xs;
+	}
+
+	.game-counter {
+		gap: spacing.$xs;
+		padding-inline: spacing.$xs;
+		font-size: type.$caption;
+	}
+
+	.toolbar-action {
+		grid-area: timer;
+		justify-self: start;
+		margin-left: spacing.$sm;
+		height: sizing.$control-height-compact;
+		min-height: sizing.$control-height-compact;
+		padding-inline: spacing.$sm;
+	}
+
+	.round {
+		width: sizing.$control-height-compact;
+		height: sizing.$control-height-compact;
+	}
+}

@@ -1,0 +1,470 @@
+@use '../../player/styles/constants/colors' as colors;
+@use '../../player/styles/constants/fonts' as fonts;
+@use '../../player/styles/constants/spacing' as spacing;
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	font-family: fonts.$ui;
+	color: colors.$text;
+	background-color: colors.$surface;
+}
+
+.creator {
+	max-width: 48rem;
+	margin: 0 auto;
+	padding: spacing.$lg;
+}
+
+.creator h1 {
+	margin-top: 0;
+}
+
+.creator p {
+	line-height: 1.5;
+}
+
+.creator-notice {
+	padding: spacing.$md;
+	border-left: 4px solid colors.$primary;
+	background-color: colors.$surface-raised;
+}
+
+.pair-list {
+	display: grid;
+	gap: spacing.$sm;
+}
+
+.pair-editor {
+	padding: spacing.$base;
+	border: 1px solid colors.$border;
+	border-radius: 0.25rem;
+	background-color: #fff;
+}
+
+.pair-header {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	gap: spacing.$sm;
+	margin-bottom: spacing.$sm;
+}
+
+.pair-header h2,
+.pair-header h3 {
+	margin: 0;
+	font-size: 1.125rem;
+}
+
+.pair-fields {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: spacing.$base;
+}
+
+.card-field {
+	min-width: 0;
+}
+
+.card-field label {
+	display: block;
+	margin-bottom: spacing.$xs;
+	font-weight: 700;
+}
+
+.card-field textarea,
+.card-field input {
+	width: 100%;
+	padding: spacing.$sm;
+	border: 1px solid colors.$border;
+	border-radius: 0.25rem;
+	font: inherit;
+}
+
+.card-field textarea {
+	min-height: 3.5rem;
+	resize: vertical;
+}
+
+.title-field {
+	margin-bottom: spacing.$base;
+}
+
+.game-settings {
+	display: grid;
+	gap: spacing.$base;
+	margin-bottom: spacing.$base;
+	padding: spacing.$base;
+	border: 1px solid colors.$border;
+	border-radius: 0.25rem;
+	background-color: colors.$surface-raised;
+}
+
+.game-settings h2 {
+	margin: 0;
+	font-size: 1.125rem;
+}
+
+.mismatch-setting {
+	display: contents;
+}
+
+.setting-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: spacing.$base;
+	min-height: 2.75rem;
+}
+
+.setting-label {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: spacing.$xs;
+	min-width: 0;
+}
+
+.setting-label label {
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.setting-switch {
+	appearance: none;
+	width: 2.75rem;
+	height: 1.5rem;
+	margin: 0;
+	flex: 0 0 auto;
+	border: 2px solid colors.$border;
+	border-radius: 1rem;
+	background-color: #fff;
+	cursor: pointer;
+}
+
+.setting-switch::before {
+	content: '';
+	display: block;
+	width: 1rem;
+	height: 1rem;
+	margin: 0.125rem;
+	border-radius: 50%;
+	background-color: colors.$border;
+}
+
+.setting-switch:checked {
+	border-color: colors.$primary;
+	background-color: colors.$primary;
+}
+
+.setting-switch:checked::before {
+	transform: translateX(1.25rem);
+	background-color: #fff;
+}
+
+.setting-info {
+	flex: 0 0 auto;
+}
+
+.setting-info-button {
+	display: grid;
+	place-items: center;
+	width: 2rem;
+	height: 2rem;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: colors.$primary;
+	font: inherit;
+	cursor: pointer;
+}
+
+.setting-info-button span {
+	display: grid;
+	place-items: center;
+	width: 1.125rem;
+	height: 1.125rem;
+	border: 1.5px solid currentColor;
+	border-radius: 50%;
+	font-size: 0.75rem;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.setting-info-popover {
+	position: absolute;
+	z-index: 2;
+	top: calc(100% + 0.25rem);
+	left: 0;
+	display: block;
+	width: min(20rem, calc(100vw - 3rem));
+	padding: spacing.$sm spacing.$md;
+	border: 1px solid colors.$border;
+	border-radius: 0.375rem;
+	background-color: #fff;
+	box-shadow: 0 0.25rem 0.75rem rgb(0 0 0 / 15%);
+	font-size: 0.875rem;
+	line-height: 1.5;
+}
+
+.number-stepper {
+	position: relative;
+	display: inline-flex;
+	align-items: stretch;
+	flex: 0 0 auto;
+	background-color: transparent;
+}
+
+.number-stepper::before {
+	content: '';
+	position: absolute;
+	top: 50%;
+	right: 0;
+	left: 0;
+	height: 1.5rem;
+	transform: translateY(-50%);
+	border: 1px solid colors.$border;
+	border-radius: 0.25rem;
+	background-color: #fff;
+	pointer-events: none;
+}
+
+.number-stepper--invalid::before {
+	border-color: colors.$mismatch;
+	box-shadow: 0 0 0 1px colors.$mismatch;
+}
+
+.number-stepper input,
+.number-stepper button {
+	position: relative;
+	min-height: 2.75rem;
+	padding: 0;
+	border: 0;
+	background-color: transparent;
+	font: inherit;
+}
+
+.number-stepper input {
+	width: 2.5rem;
+	border-radius: 0;
+	background-image: linear-gradient(colors.$border, colors.$border), linear-gradient(colors.$border, colors.$border);
+	background-position: left center, right center;
+	background-repeat: no-repeat;
+	background-size: 1px 1.5rem;
+	text-align: center;
+	appearance: textfield;
+	-moz-appearance: textfield;
+}
+
+.number-stepper input::-webkit-inner-spin-button,
+.number-stepper input::-webkit-outer-spin-button {
+	-webkit-appearance: none;
+	margin: 0;
+}
+
+.number-stepper button {
+	width: 2.25rem;
+	color: colors.$primary;
+	font-weight: 700;
+	font-size: 1rem;
+	cursor: pointer;
+}
+
+.number-stepper button:disabled {
+	color: #777;
+	cursor: default;
+}
+
+.mismatch-delay p {
+	margin: spacing.$xs 0 0;
+}
+
+.pair-card-count {
+	font-weight: 400;
+}
+
+.pair-selection {
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.pair-selection legend {
+	padding: 0;
+	font-weight: 700;
+}
+
+.pair-selection-options {
+	display: grid;
+	gap: spacing.$sm;
+	margin-top: spacing.$sm;
+}
+
+.pair-option {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: spacing.$base;
+	min-height: 3.5rem;
+	padding: spacing.$sm spacing.$md;
+	border: 1px solid colors.$border;
+	border-radius: 0.375rem;
+	background-color: #fff;
+	cursor: pointer;
+}
+
+.pair-option--selected {
+	border: 2px solid colors.$primary;
+	padding: calc(#{spacing.$sm} - 1px) calc(#{spacing.$md} - 1px);
+}
+
+.pair-option-text {
+	display: grid;
+	gap: spacing.$xs;
+	line-height: 1.4;
+}
+
+.pair-option-text > span {
+	font-size: 0.875rem;
+}
+
+.pair-option input {
+	width: 1.25rem;
+	height: 1.25rem;
+	margin: 0 0.75rem 0 0;
+	flex: 0 0 auto;
+	accent-color: colors.$primary;
+	cursor: pointer;
+}
+
+.custom-schedule-notice {
+	padding: spacing.$sm;
+	border-left: 4px solid colors.$primary;
+	background-color: #fff;
+}
+
+.custom-schedule-notice p {
+	margin: 0 0 spacing.$sm;
+}
+
+.custom-schedule-notice button {
+	min-height: 2.75rem;
+	padding: spacing.$sm;
+	border: 1px solid colors.$primary;
+	border-radius: 0.25rem;
+	background: #fff;
+	color: colors.$primary;
+	font: inherit;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+// Keep controls usable for games saved with the later variable-pair editor.
+.pairs-heading,
+.levels-overview-heading {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: spacing.$sm;
+}
+
+.pairs-heading h2,
+.pair-header h3 {
+	margin: 0;
+}
+
+.pairs-section,
+.optional-settings {
+	margin: spacing.$base 0;
+}
+
+.optional-settings {
+	display: block;
+}
+
+.optional-settings summary {
+	cursor: pointer;
+	font-weight: 700;
+}
+
+.optional-settings-content {
+	display: grid;
+	gap: spacing.$base;
+	margin-top: spacing.$base;
+}
+
+.optional-label {
+	margin-left: spacing.$sm;
+	font-weight: 400;
+}
+
+.pair-level-options {
+	display: flex;
+	flex-wrap: wrap;
+	gap: spacing.$sm;
+}
+
+.pair-level-option {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.75rem;
+}
+
+.character-count {
+	margin: spacing.$xs 0 0;
+	font-size: 0.875rem;
+}
+
+.character-count--invalid,
+.level-count-error {
+	color: colors.$mismatch;
+	font-weight: 700;
+}
+
+.level-count-error {
+	display: block;
+}
+
+.card-field textarea[aria-invalid='true'],
+.card-field input[aria-invalid='true'] {
+	border: 2px solid colors.$mismatch;
+}
+
+.creator :focus-visible {
+	outline: 2px solid colors.$primary;
+	outline-offset: 2px;
+}
+
+.field-error {
+	margin: spacing.$xs 0 0;
+	color: colors.$mismatch;
+	font-weight: 700;
+}
+
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+@media (max-width: 600px) {
+	.creator {
+		padding: spacing.$base;
+	}
+
+	.pair-fields {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
